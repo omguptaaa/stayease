@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StayEase — Luxury Hotels & Curated Sanctuaries</title>
+  <meta name="description" content="Discover handpicked 5-star hotels, secluded clifftop villas, and architectural sanctuaries across the globe with StayEase.">
+
+  <!-- Core CSS -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       Site Header / Navigation Bar
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <!-- Brand Logo -->
+        <a href="index.html" class="brand-logo" aria-label="StayEase Home">
+          <div class="brand-icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 2H5c-1.1 0-2 .9-2 2v17c0 .55.45 1 1 1h16c.55 0 1-.45 1-1V4c0-1.1-.9-2-2-2zm-8 4h2v2h-2V6zm0 4h2v2h-2v-2zm0 4h2v2h-2v-2zm-4-8h2v2H7V6zm0 4h2v2H7v-2zm0 4h2v2H7v-2zm10 4h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V6h2v2z"/>
+            </svg>
+          </div>
+          <span>StayEase</span>
+        </a>
+
+        <!-- Main Navigation Links -->
+        <div class="nav-links">
+          <a href="index.html" class="nav-link active">Home</a>
+          <a href="hotels.html" class="nav-link">Explore Stays</a>
+          <a href="#destinations" class="nav-link">Destinations</a>
+          <a href="#perks" class="nav-link">Why StayEase</a>
+          <a href="dashboard.html" class="nav-link">My Bookings</a>
+        </div>
+
+        <!-- Right Side Nav Actions -->
+        <div class="nav-actions">
+          <!-- Wishlist Pill Button -->
+          <a href="dashboard.html#wishlist" class="wishlist-pill-btn" title="View Wishlist" aria-label="View Wishlist">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span class="wishlist-count-badge" id="wishlist-count">0</span>
+          </a>
+
+          <!-- Dynamic User Account / Auth Container -->
+          <div id="nav-auth-container" class="flex items-center gap-2">
+            <!-- Dynamically populated by UI.updateNavbarState() -->
+          </div>
+
+          <!-- Mobile Hamburger Toggle -->
+          <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Open Mobile Menu">
+            ☰
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       Hero Section & Interactive Search Widget
+       ======================================================================== -->
+  <main>
+    <section class="hero-section">
+      <div class="hero-content">
+        <div class="hero-tagline-badge">
+          <span>✨ Curated 5-Star Stays & Private Sanctuaries</span>
+        </div>
+        <h1 class="hero-title">
+          Effortless Stays, <span>Curated for You.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Experience exceptional boutique hotels, clifftop ocean villas, and alpine chalets with transparent luxury rates and 24/7 dedicated concierge service.
+        </p>
+
+        <!-- Search Engine Box -->
+        <div class="hero-search-wrapper">
+          <form id="hero-search-form" class="search-form">
+            <!-- Destination Field -->
+            <div class="search-field-group">
+              <label class="search-field-label" for="search-destination">Destination</label>
+              <input type="text" id="search-destination" class="search-field-input" placeholder="Where do you want to stay?" autocomplete="off">
+            </div>
+
+            <!-- Check-In Date -->
+            <div class="search-field-group">
+              <label class="search-field-label" for="search-checkin">Check-in</label>
+              <input type="date" id="search-checkin" class="search-field-input" required>
+            </div>
+
+            <!-- Check-Out Date -->
+            <div class="search-field-group">
+              <label class="search-field-label" for="search-checkout">Check-out</label>
+              <input type="date" id="search-checkout" class="search-field-input" required>
+            </div>
+
+            <!-- Guests & Rooms Popover Trigger -->
+            <div class="search-field-group" style="position: relative;">
+              <span class="search-field-label">Guests & Rooms</span>
+              <div class="guest-popover-trigger" id="guest-popover-trigger">
+                <span id="guest-summary-text">2 Guests, 1 Room</span>
+                <span style="font-size: 0.8rem; color: var(--color-text-muted);">▾</span>
+              </div>
+
+              <!-- Guest Popover Panel -->
+              <div class="guest-popover" id="guest-popover">
+                <div class="guest-counter-row">
+                  <div>
+                    <div class="guest-counter-title">Adults</div>
+                    <div class="guest-counter-subtitle">Ages 13 or above</div>
+                  </div>
+                  <div class="counter-controls">
+                    <button type="button" class="counter-btn" id="btn-dec-adults">-</button>
+                    <span class="counter-value" id="val-adults">2</span>
+                    <button type="button" class="counter-btn" id="btn-inc-adults">+</button>
+                  </div>
+                </div>
+
+                <div class="guest-counter-row">
+                  <div>
+                    <div class="guest-counter-title">Children</div>
+                    <div class="guest-counter-subtitle">Ages 0 to 12</div>
+                  </div>
+                  <div class="counter-controls">
+                    <button type="button" class="counter-btn" id="btn-dec-children">-</button>
+                    <span class="counter-value" id="val-children">0</span>
+                    <button type="button" class="counter-btn" id="btn-inc-children">+</button>
+                  </div>
+                </div>
+
+                <div class="guest-counter-row">
+                  <div>
+                    <div class="guest-counter-title">Rooms</div>
+                    <div class="guest-counter-subtitle">Separate units</div>
+                  </div>
+                  <div class="counter-controls">
+                    <button type="button" class="counter-btn" id="btn-dec-rooms">-</button>
+                    <span class="counter-value" id="val-rooms">1</span>
+                    <button type="button" class="counter-btn" id="btn-inc-rooms">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Submit CTA -->
+            <div>
+              <button type="submit" class="btn btn-accent btn-lg" style="height: 100%; width: 100%;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                </svg>
+                Find Stays
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Quick Trending Destination Tags -->
+        <div class="trending-chips">
+          <span>Trending Escapes:</span>
+          <button type="button" class="chip-btn js-trending-chip" data-dest="Paris">Paris</button>
+          <button type="button" class="chip-btn js-trending-chip" data-dest="Bali">Bali</button>
+          <button type="button" class="chip-btn js-trending-chip" data-dest="Kyoto">Kyoto</button>
+          <button type="button" class="chip-btn js-trending-chip" data-dest="Maldives">Maldives</button>
+          <button type="button" class="chip-btn js-trending-chip" data-dest="Swiss Alps">Swiss Alps</button>
+          <button type="button" class="chip-btn js-trending-chip" data-dest="New York">New York</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Featured Curated Destinations
+         ====================================================================== -->
+    <section class="container" style="padding-top: 5rem; padding-bottom: 2rem;" id="destinations">
+      <div class="section-header flex items-center justify-between">
+        <div>
+          <span class="section-tag">Iconic Escapes</span>
+          <h2 class="section-title">Trending Global Destinations</h2>
+        </div>
+        <a href="hotels.html" class="btn btn-outline btn-sm">View All Destinations &rarr;</a>
+      </div>
+
+      <div class="destinations-grid" id="featured-destinations-grid">
+        <!-- Hydrated dynamically by home.js -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Top-Rated Curated Hotel Showcase
+         ====================================================================== -->
+    <section class="container" style="padding-top: 4rem; padding-bottom: 5rem;">
+      <div class="section-header flex items-center justify-between">
+        <div>
+          <span class="section-tag">Handpicked Collection</span>
+          <h2 class="section-title">Exceptional Luxury Stays</h2>
+        </div>
+        <a href="hotels.html" class="btn btn-outline btn-sm">Explore All Stays &rarr;</a>
+      </div>
+
+      <div class="hotels-grid" id="curated-hotels-grid">
+        <!-- Hydrated dynamically by home.js -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         The StayEase Difference (Value Propositions & Perks)
+         ====================================================================== -->
+    <section class="perks-section" id="perks">
+      <div class="container">
+        <div class="section-header text-center" style="max-width: 600px; margin-left: auto; margin-right: auto;">
+          <span class="section-tag">Unrivaled Quality</span>
+          <h2 class="section-title">The StayEase Distinction</h2>
+          <p class="text-muted">We curate only the top 1% of luxury hotels, verified personally for discerning world travelers.</p>
+        </div>
+
+        <div class="perks-grid">
+          <div class="perk-card">
+            <div class="perk-icon-box">🛡️</div>
+            <h4 class="perk-title">Best Rate Guarantee</h4>
+            <p class="perk-desc">Transparent pricing with no hidden checkout resort fees. Found a lower price? We'll match it and credit you 10%.</p>
+          </div>
+
+          <div class="perk-card">
+            <div class="perk-icon-box">✨</div>
+            <h4 class="perk-title">Complimentary Perks</h4>
+            <p class="perk-desc">Enjoy room upgrades, late check-out, and daily artisan breakfasts at select partnered properties.</p>
+          </div>
+
+          <div class="perk-card">
+            <div class="perk-icon-box">🔄</div>
+            <h4 class="perk-title">Flexible Free Cancellation</h4>
+            <p class="perk-desc">Plans change effortlessly. Enjoy penalty-free cancellations up to 48 hours prior to check-in on most rates.</p>
+          </div>
+
+          <div class="perk-card">
+            <div class="perk-icon-box">🛎️</div>
+            <h4 class="perk-title">24/7 Dedicated Concierge</h4>
+            <p class="perk-desc">Direct access to experienced human travel specialists for bespoke dinner bookings, yacht charters, and private transfers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Customer Testimonials
+         ====================================================================== -->
+    <section class="testimonials-section container">
+      <div class="section-header text-center" style="max-width: 650px; margin-left: auto; margin-right: auto;">
+        <span class="section-tag">Traveler Stories</span>
+        <h2 class="section-title">Loved by Connoisseurs Worldwide</h2>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <p class="testimonial-quote">"Booking our honeymoon at Amanpuri in Bali via StayEase was flawless. The cliffside views and private butler service exceeded all our wildest expectations."</p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Camille L." class="testimonial-avatar">
+            <div class="author-info">
+              <h6>Camille Laurent</h6>
+              <span>Stayed at Amanpuri Azure Sanctuary</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <p class="testimonial-quote">"The Ryokan recommendation in Kyoto was pure magic. Authentic Hinoki onsens, tranquil bamboo gardens, and not a single hitch during check-in."</p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80" alt="Julian V." class="testimonial-avatar">
+            <div class="author-info">
+              <h6>Julian Vance</h6>
+              <span>Stayed at The Gion Serenity</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <p class="testimonial-quote">"I travel 200 days a year for business and leisure. StayEase is the only platform that consistently delivers genuine luxury and effortless booking simplicity."</p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80" alt="Marcus S." class="testimonial-avatar">
+            <div class="author-info">
+              <h6>Marcus Sterling</h6>
+              <span>Stayed at The Chedi Alpine Chalet</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       Global Footer
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo" style="color: #FFFFFF;">
+            <div class="brand-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 2H5c-1.1 0-2 .9-2 2v17c0 .55.45 1 1 1h16c.55 0 1-.45 1-1V4c0-1.1-.9-2-2-2zm-8 4h2v2h-2V6zm0 4h2v2h-2v-2zm0 4h2v2h-2v-2zm-4-8h2v2H7V6zm0 4h2v2H7v-2zm0 4h2v2H7v-2zm10 4h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V6h2v2z"/>
+              </svg>
+            </div>
+            <span>StayEase</span>
+          </a>
+          <p>Curating the world's most evocative boutique hotels, private villas, and timeless architectural stays.</p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Explore</h5>
+          <ul>
+            <li><a href="hotels.html">All Stays</a></li>
+            <li><a href="hotels.html?destination=Paris">Paris Stays</a></li>
+            <li><a href="hotels.html?destination=Bali">Bali Retreats</a></li>
+            <li><a href="hotels.html?destination=Maldives">Maldives Overwater</a></li>
+            <li><a href="hotels.html?destination=Swiss+Alps">Alpine Chalets</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#perks">Why StayEase</a></li>
+            <li><a href="dashboard.html">My Account</a></li>
+            <li><a href="dashboard.html#wishlist">Saved Wishlist</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>The Private Collection</h5>
+          <p style="font-size: 0.85rem; margin-bottom: 0.75rem;">Receive private rates, secret hotel debuts, and curated travel dispatches.</p>
+          <form class="newsletter-form" id="newsletter-form">
+            <input type="email" class="newsletter-input" placeholder="Your email address" required>
+            <button type="submit" class="btn btn-accent btn-sm">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 StayEase Luxury Travel Group. All rights reserved.</div>
+        <div class="footer-bottom-links">
+          <a href="#">Security</a>
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

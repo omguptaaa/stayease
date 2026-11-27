@@ -1,0 +1,205 @@
+/* ==========================================================================
+   StayEase — User Dashboard Styles
+   Profile Header, Tabs Navigation, Booking Cards, Wishlist Grid
+   ========================================================================== */
+
+.dashboard-page {
+  padding: 3rem 0 6rem;
+}
+
+/* User Profile Header Card */
+.dashboard-user-header {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+  border-radius: var(--radius-xl);
+  padding: 2.5rem;
+  color: #FFFFFF;
+  margin-bottom: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.user-header-left {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.user-profile-avatar {
+  width: 5rem;
+  height: 5rem;
+  border-radius: 50%;
+  background: var(--color-accent-gradient);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.85rem;
+  font-weight: 800;
+  box-shadow: 0 4px 15px rgba(217, 119, 6, 0.4);
+  border: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+.user-header-name {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-bottom: 0.25rem;
+}
+
+.user-header-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: #94A3B8;
+  flex-wrap: wrap;
+}
+
+.user-header-stats {
+  display: flex;
+  gap: 2rem;
+  background-color: rgba(255, 255, 255, 0.08);
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-value {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #FCD34D;
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: #CBD5E1;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Dashboard Tabs Navigation */
+.dashboard-tabs-bar {
+  display: flex;
+  gap: 1rem;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 2.5rem;
+}
+
+.dashboard-tab-btn {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  padding: 0.75rem 1rem 1rem;
+  position: relative;
+  cursor: pointer;
+  background: none;
+  border: none;
+  transition: color var(--transition-fast);
+}
+
+.dashboard-tab-btn.active {
+  color: var(--color-primary);
+}
+
+.dashboard-tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: var(--color-accent);
+  border-radius: var(--radius-full);
+}
+
+/* Booking Cards Stack */
+.bookings-list-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.booking-item-card {
+  background-color: #FFFFFF;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  transition: all var(--transition-normal);
+}
+
+.booking-item-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-border-focus);
+}
+
+.booking-item-media {
+  height: 100%;
+  min-height: 200px;
+}
+
+.booking-item-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.booking-item-content {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.booking-item-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.booking-item-dates {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  font-size: 0.85rem;
+  color: var(--color-primary-soft);
+  margin: 0.75rem 0 1rem;
+}
+
+.booking-item-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--color-border);
+  padding-top: 1rem;
+}
+
+/* Wishlist Grid on Dashboard */
+.dashboard-wishlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+/* Profile Form Card */
+.profile-form-card {
+  background-color: #FFFFFF;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  padding: 2.5rem;
+  max-width: 650px;
+  box-shadow: var(--shadow-sm);
+}

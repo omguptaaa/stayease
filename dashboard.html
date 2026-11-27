@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard & My Bookings — StayEase</title>
+  <meta name="description" content="Manage your StayEase luxury reservations, cancel or review itineraries, access saved wishlists, and customize your profile.">
+
+  <!-- Core CSS -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       Header / Navigation Bar
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="brand-logo" aria-label="StayEase Home">
+          <div class="brand-icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 2H5c-1.1 0-2 .9-2 2v17c0 .55.45 1 1 1h16c.55 0 1-.45 1-1V4c0-1.1-.9-2-2-2zm-8 4h2v2h-2V6zm0 4h2v2h-2v-2zm0 4h2v2h-2v-2zm-4-8h2v2H7V6zm0 4h2v2H7v-2zm0 4h2v2H7v-2zm10 4h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V6h2v2z"/>
+            </svg>
+          </div>
+          <span>StayEase</span>
+        </a>
+
+        <div class="nav-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="hotels.html" class="nav-link">Explore Stays</a>
+          <a href="dashboard.html" class="nav-link active">My Bookings</a>
+        </div>
+
+        <div class="nav-actions">
+          <a href="dashboard.html#wishlist" class="wishlist-pill-btn" title="View Wishlist" aria-label="View Wishlist">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span class="wishlist-count-badge" id="wishlist-count">0</span>
+          </a>
+
+          <div id="nav-auth-container" class="flex items-center gap-2">
+            <!-- Hydrated by components.js -->
+          </div>
+
+          <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Open Mobile Menu">
+            ☰
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       Dashboard Main Content
+       ======================================================================== -->
+  <main class="dashboard-page">
+    <div class="container">
+
+      <!-- User Profile Header Banner -->
+      <section class="dashboard-user-header" id="dashboard-user-header">
+        <!-- Hydrated by dashboard.js -->
+      </section>
+
+      <!-- Dashboard Tabs Bar -->
+      <div class="dashboard-tabs-bar">
+        <button type="button" class="dashboard-tab-btn js-dashboard-tab active" data-tab="bookings">
+          ✈️ My Reservations
+        </button>
+        <button type="button" class="dashboard-tab-btn js-dashboard-tab" data-tab="wishlist">
+          🤍 Saved Wishlist
+        </button>
+        <button type="button" class="dashboard-tab-btn js-dashboard-tab" data-tab="profile">
+          ⚙️ Profile & Preferences
+        </button>
+      </div>
+
+      <!-- Tab Pane 1: Bookings List -->
+      <div id="tab-pane-bookings">
+        <div class="bookings-list-stack" id="bookings-list-container">
+          <!-- Hydrated by dashboard.js -->
+        </div>
+      </div>
+
+      <!-- Tab Pane 2: Wishlist Grid -->
+      <div id="tab-pane-wishlist" class="hidden">
+        <div class="dashboard-wishlist-grid" id="wishlist-grid-container">
+          <!-- Hydrated by dashboard.js -->
+        </div>
+      </div>
+
+      <!-- Tab Pane 3: Profile Settings -->
+      <div id="tab-pane-profile" class="hidden">
+        <div class="profile-form-card">
+          <h3 style="font-size: 1.35rem; font-weight: 700; color: var(--color-primary); margin-bottom: 0.5rem;">
+            Account Details
+          </h3>
+          <p style="font-size: 0.9rem; color: var(--color-text-muted); margin-bottom: 1.75rem;">
+            Update your primary traveler information for automated voucher generation.
+          </p>
+
+          <form id="profile-settings-form">
+            <div class="form-group">
+              <label class="form-label" for="profile-name">Full Name</label>
+              <input type="text" id="profile-name" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="profile-email">Email Address</label>
+              <input type="email" id="profile-email" class="form-control" disabled style="background-color: var(--color-bg-subtle);">
+              <span class="form-hint">Email is linked to your StayEase membership ID.</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="profile-phone">Mobile Phone</label>
+              <input type="tel" id="profile-phone" class="form-control" placeholder="+1 (555) 000-0000">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="profile-tier">Membership Tier</label>
+              <input type="text" id="profile-tier" class="form-control" disabled style="background-color: var(--color-bg-subtle);">
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="margin-top: 1rem;">
+              Save Profile Changes
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       Cancel Booking Confirmation Modal
+       ======================================================================== -->
+  <div class="modal-overlay" id="cancel-modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title" style="color: var(--color-danger);">Cancel Reservation</h3>
+        <button type="button" class="modal-close-btn" id="btn-close-cancel-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 1rem; color: var(--color-primary); margin-bottom: 1rem;">
+          Are you sure you want to cancel your stay at <strong id="cancel-modal-hotel-name">this hotel</strong>?
+        </p>
+        <div style="background-color: var(--color-danger-bg); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: var(--radius-md); padding: 1rem; font-size: 0.85rem; color: #991B1B;">
+          ⚠️ <strong>Free Cancellation Guarantee:</strong> Any prepaid amount will be refunded in full to your original payment method within 3 business days.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="btn-keep-booking">Keep Reservation</button>
+        <button type="button" class="btn btn-primary" id="btn-confirm-cancel-booking" style="background-color: var(--color-danger);">
+          Confirm Cancellation
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       Global Footer
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <div>&copy; 2026 StayEase Luxury Travel Group. All rights reserved.</div>
+        <div class="footer-bottom-links">
+          <a href="#">Security</a>
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

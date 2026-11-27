@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Details — StayEase</title>
+  <meta name="description" content="View luxury room options, amenities, verified guest reviews, and book your stay directly on StayEase.">
+
+  <!-- Core CSS -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/details.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       Header / Navigation Bar
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="brand-logo" aria-label="StayEase Home">
+          <div class="brand-icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 2H5c-1.1 0-2 .9-2 2v17c0 .55.45 1 1 1h16c.55 0 1-.45 1-1V4c0-1.1-.9-2-2-2zm-8 4h2v2h-2V6zm0 4h2v2h-2v-2zm0 4h2v2h-2v-2zm-4-8h2v2H7V6zm0 4h2v2H7v-2zm0 4h2v2H7v-2zm10 4h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V6h2v2z"/>
+            </svg>
+          </div>
+          <span>StayEase</span>
+        </a>
+
+        <div class="nav-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="hotels.html" class="nav-link active">Explore Stays</a>
+          <a href="index.html#destinations" class="nav-link">Destinations</a>
+          <a href="index.html#perks" class="nav-link">Why StayEase</a>
+          <a href="dashboard.html" class="nav-link">My Bookings</a>
+        </div>
+
+        <div class="nav-actions">
+          <a href="dashboard.html#wishlist" class="wishlist-pill-btn" title="View Wishlist" aria-label="View Wishlist">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span class="wishlist-count-badge" id="wishlist-count">0</span>
+          </a>
+
+          <div id="nav-auth-container" class="flex items-center gap-2">
+            <!-- Hydrated by components.js -->
+          </div>
+
+          <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Open Mobile Menu">
+            ☰
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       Hotel Details Page Content
+       ======================================================================== -->
+  <main class="details-page">
+    <div class="container">
+
+      <!-- Breadcrumbs -->
+      <nav style="margin-bottom: 1.25rem; font-size: 0.85rem; color: var(--color-text-muted);">
+        <a href="index.html" style="color: var(--color-text-muted);">Home</a> &nbsp;/&nbsp; 
+        <a href="hotels.html" style="color: var(--color-text-muted);">Stays</a> &nbsp;/&nbsp; 
+        <span style="color: var(--color-primary); font-weight: 600;" id="breadcrumb-hotel-name">Details</span>
+      </nav>
+
+      <!-- Hotel Meta Header -->
+      <div class="hotel-meta-header">
+        <div class="hotel-meta-top">
+          <div id="hotel-stars">
+            <!-- Stars rendered here -->
+          </div>
+          <div class="hotel-header-actions">
+            <button type="button" class="wishlist-btn js-wishlist-toggle" id="hotel-header-wishlist-btn" aria-label="Save to Wishlist">
+              <!-- Heart SVG -->
+            </button>
+          </div>
+        </div>
+
+        <h1 class="hotel-detail-title" id="hotel-title">The Grand Luminary Palace</h1>
+        
+        <div class="flex items-center justify-between" style="flex-wrap: wrap; gap: 1rem;">
+          <div class="hotel-address-line" id="hotel-address">
+            <!-- Address icon + text -->
+          </div>
+          <div id="hotel-rating-badge">
+            <!-- Numerical rating & review count -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Luxury Image Gallery Grid (with Lightbox Trigger) -->
+      <div class="gallery-wrapper" id="hotel-gallery-wrapper">
+        <!-- Hydrated by details.js -->
+      </div>
+
+      <!-- Main Layout: Details Narrative & Sticky Booking Sidebar -->
+      <div class="details-layout">
+        
+        <!-- Left Main Column -->
+        <div class="details-main-column">
+
+          <!-- Highlights Card -->
+          <div class="highlights-card">
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--color-primary);">
+              ✨ Extraordinary Highlights
+            </h3>
+            <div class="highlights-grid" id="hotel-highlights-grid">
+              <!-- Hydrated by details.js -->
+            </div>
+          </div>
+
+          <!-- Overview & Narrative Description -->
+          <section>
+            <h2 class="details-section-title">The Experience</h2>
+            <p class="overview-text" id="hotel-overview-text">
+              <!-- Hydrated by details.js -->
+            </p>
+          </section>
+
+          <!-- Curated Amenities Grid -->
+          <section>
+            <h2 class="details-section-title">Amenities & Comforts</h2>
+            <div class="amenities-detailed-grid" id="hotel-amenities-detailed-grid">
+              <!-- Hydrated by details.js -->
+            </div>
+          </section>
+
+          <!-- Room Selection Section -->
+          <section id="room-selection-section">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="section-tag">Accommodations</span>
+                <h2 class="details-section-title" style="margin-bottom: 0.25rem;">Choose Your Sanctuary</h2>
+              </div>
+            </div>
+            <p style="color: var(--color-text-muted); font-size: 0.95rem;">
+              All room rates include complimentary high-speed Wi-Fi and 24/7 concierge assistance.
+            </p>
+
+            <div class="rooms-catalog-stack" id="rooms-catalog-container">
+              <!-- Hydrated by details.js -->
+            </div>
+          </section>
+
+          <!-- Guest Reviews & Category Score Breakdown -->
+          <section class="reviews-section">
+            <div class="flex items-center justify-between" style="margin-bottom: 1.5rem;">
+              <div>
+                <span class="section-tag">Verified Experiences</span>
+                <h2 class="details-section-title" style="margin-bottom: 0;">Guest Ratings & Reviews</h2>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-open-review-modal">
+                ✍️ Write a Review
+              </button>
+            </div>
+
+            <div class="reviews-score-hero">
+              <div class="big-rating-circle" id="reviews-big-score">9.8</div>
+              <div>
+                <h3 style="font-size: 1.35rem; font-weight: 800; color: var(--color-primary); margin-bottom: 0.25rem;">
+                  Exceptional Experience
+                </h3>
+                <p style="color: var(--color-text-muted); font-size: 0.95rem;">
+                  Based on authentic reviews from verified StayEase guests who completed their stay.
+                </p>
+              </div>
+            </div>
+
+            <!-- Category Scores Progress Bars -->
+            <div class="category-scores-grid" id="category-scores-grid">
+              <!-- Hydrated by details.js -->
+            </div>
+
+            <!-- Reviews List Stack -->
+            <div class="reviews-list" id="reviews-list-container">
+              <!-- Hydrated by details.js -->
+            </div>
+          </section>
+
+          <!-- Hotel Policies Section -->
+          <section class="highlights-card" style="background-color: var(--color-bg-subtle);">
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--color-primary); margin-bottom: 1rem;">
+              📋 Property Policies & Good to Know
+            </h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; font-size: 0.9rem;">
+              <div>
+                <strong>Check-in Time</strong>
+                <p>From 3:00 PM (Early check-in upon request)</p>
+              </div>
+              <div>
+                <strong>Check-out Time</strong>
+                <p>Until 12:00 PM (Late check-out available for members)</p>
+              </div>
+              <div>
+                <strong>Cancellation</strong>
+                <p>Free cancellation up to 48 hours prior to check-in</p>
+              </div>
+              <div>
+                <strong>Pets & Extra Beds</strong>
+                <p>Small luxury pets welcome; rollaways available</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Sticky Booking Card -->
+        <aside>
+          <div class="sticky-booking-card">
+            <div class="booking-card-price-header" id="card-price-display">
+              <!-- Rate display -->
+            </div>
+
+            <!-- Date Pickers Inside Sticky Card -->
+            <div class="booking-card-dates-box">
+              <div class="flex items-center justify-between">
+                <span class="search-field-label">Check-in</span>
+                <input type="date" id="booking-card-checkin" style="font-weight: 600; font-size: 0.9rem;">
+              </div>
+              <div class="flex items-center justify-between" style="border-top: 1px solid var(--color-border); padding-top: 0.5rem;">
+                <span class="search-field-label">Check-out</span>
+                <input type="date" id="booking-card-checkout" style="font-weight: 600; font-size: 0.9rem;">
+              </div>
+            </div>
+
+            <!-- Selected Room Banner -->
+            <div class="booking-selected-room-banner" id="card-room-banner">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Price Breakdown Calculation -->
+            <div class="booking-price-calculation-list" id="card-price-calc-list">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Reserve Button CTA -->
+            <button type="button" class="btn btn-accent btn-block btn-lg" id="btn-reserve-stay">
+              Reserve Room &rarr;
+            </button>
+            <p style="text-align: center; font-size: 0.75rem; color: var(--color-text-muted); margin-top: 0.75rem;">
+              You won't be charged yet. Free cancellation applies.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       Write a Review Modal
+       ======================================================================== -->
+  <div class="modal-overlay" id="review-modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title">Write a Review</h3>
+        <button type="button" class="modal-close-btn" id="btn-close-review-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-add-review">
+          <div class="form-group">
+            <label class="form-label" for="review-name">Your Full Name</label>
+            <input type="text" id="review-name" class="form-control" placeholder="e.g. Charlotte Hayes" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="review-rating">Overall Rating (1 to 10)</label>
+            <select id="review-rating" class="form-select" required>
+              <option value="10">10 — Exceptional / Flawless</option>
+              <option value="9.5">9.5 — Outstanding</option>
+              <option value="9.0">9.0 — Superb</option>
+              <option value="8.5">8.5 — Very Good</option>
+              <option value="8.0">8.0 — Good</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="review-headline">Review Headline</label>
+            <input type="text" id="review-headline" class="form-control" placeholder="Summarize your stay" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="review-comment">Your Review Experience</label>
+            <textarea id="review-comment" class="form-textarea" placeholder="What made this stay memorable? Mention the rooms, staff, or amenities..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-top: 1rem;">
+            Submit Verified Review
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       Global Footer
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo" style="color: #FFFFFF;">
+            <div class="brand-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 2H5c-1.1 0-2 .9-2 2v17c0 .55.45 1 1 1h16c.55 0 1-.45 1-1V4c0-1.1-.9-2-2-2zm-8 4h2v2h-2V6zm0 4h2v2h-2v-2zm0 4h2v2h-2v-2zm-4-8h2v2H7V6zm0 4h2v2H7v-2zm0 4h2v2H7v-2zm10 4h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V6h2v2z"/>
+              </svg>
+            </div>
+            <span>StayEase</span>
+          </a>
+          <p>Curating the world's most evocative boutique hotels, private villas, and timeless architectural stays.</p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Explore</h5>
+          <ul>
+            <li><a href="hotels.html">All Stays</a></li>
+            <li><a href="hotels.html?destination=Paris">Paris Stays</a></li>
+            <li><a href="hotels.html?destination=Bali">Bali Retreats</a></li>
+            <li><a href="hotels.html?destination=Maldives">Maldives Overwater</a></li>
+            <li><a href="hotels.html?destination=Swiss+Alps">Alpine Chalets</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="index.html#perks">Why StayEase</a></li>
+            <li><a href="dashboard.html">My Account</a></li>
+            <li><a href="dashboard.html#wishlist">Saved Wishlist</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>The Private Collection</h5>
+          <p style="font-size: 0.85rem; margin-bottom: 0.75rem;">Receive private rates, secret hotel debuts, and curated travel dispatches.</p>
+          <form class="newsletter-form" id="newsletter-form">
+            <input type="email" class="newsletter-input" placeholder="Your email address" required>
+            <button type="submit" class="btn btn-accent btn-sm">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 StayEase Luxury Travel Group. All rights reserved.</div>
+        <div class="footer-bottom-links">
+          <a href="#">Security</a>
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/details.js"></script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete Your Reservation — StayEase</title>
+  <meta name="description" content="Secure your luxury hotel booking on StayEase with transparent pricing and flexible cancellation.">
+
+  <!-- Core CSS -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/checkout.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       Header / Navigation Bar
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="brand-logo" aria-label="StayEase Home">
+          <div class="brand-icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 2H5c-1.1 0-2 .9-2 2v17c0 .55.45 1 1 1h16c.55 0 1-.45 1-1V4c0-1.1-.9-2-2-2zm-8 4h2v2h-2V6zm0 4h2v2h-2v-2zm0 4h2v2h-2v-2zm-4-8h2v2H7V6zm0 4h2v2H7v-2zm0 4h2v2H7v-2zm10 4h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V6h2v2z"/>
+            </svg>
+          </div>
+          <span>StayEase</span>
+        </a>
+
+        <div class="nav-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="hotels.html" class="nav-link">Explore Stays</a>
+          <a href="dashboard.html" class="nav-link">My Bookings</a>
+        </div>
+
+        <div class="nav-actions">
+          <div id="nav-auth-container" class="flex items-center gap-2">
+            <!-- Hydrated by components.js -->
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       Checkout Main Content
+       ======================================================================== -->
+  <main class="checkout-page">
+    <div class="container">
+
+      <!-- Breadcrumbs -->
+      <nav style="margin-bottom: 1.5rem; font-size: 0.85rem; color: var(--color-text-muted);">
+        <a href="index.html" style="color: var(--color-text-muted);">Home</a> &nbsp;/&nbsp; 
+        <a href="hotels.html" style="color: var(--color-text-muted);">Stays</a> &nbsp;/&nbsp; 
+        <span style="color: var(--color-primary); font-weight: 600;">Secure Checkout</span>
+      </nav>
+
+      <div style="margin-bottom: 2rem;">
+        <h1 style="font-size: 2.2rem; font-weight: 800; color: var(--color-primary); margin-bottom: 0.25rem;">
+          Secure Your Reservation
+        </h1>
+        <p style="color: var(--color-text-muted); font-size: 1rem;">
+          Review your itinerary details and enter guest information to finalize your booking.
+        </p>
+      </div>
+
+      <div class="checkout-layout">
+        
+        <!-- Left Steps Column -->
+        <div class="checkout-steps-column">
+          <form id="checkout-main-form">
+
+            <!-- Step 1: Guest Information -->
+            <div class="checkout-step-card" style="margin-bottom: 2rem;">
+              <div class="step-header">
+                <span class="step-number">1</span>
+                <h3 class="step-title">Guest Details</h3>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="guest-first-name">First Name *</label>
+                  <input type="text" id="guest-first-name" class="form-control" placeholder="e.g. Alexander" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="guest-last-name">Last Name *</label>
+                  <input type="text" id="guest-last-name" class="form-control" placeholder="e.g. Wright" required>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="guest-email">Email Address *</label>
+                  <input type="email" id="guest-email" class="form-control" placeholder="alexander@example.com" required>
+                  <span class="form-hint">Booking confirmation and digital voucher will be sent here.</span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="guest-phone">Phone Number</label>
+                  <input type="tel" id="guest-phone" class="form-control" placeholder="+1 (555) 000-0000">
+                  <span class="form-hint">For concierge updates & arrival coordination.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Special Requests -->
+            <div class="checkout-step-card" style="margin-bottom: 2rem;">
+              <div class="step-header">
+                <span class="step-number">2</span>
+                <h3 class="step-title">Special Preferences & Requests</h3>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 1rem;">
+                Special requests cannot be 100% guaranteed, but the property concierge will do their utmost to accommodate.
+              </p>
+
+              <div class="form-group">
+                <label class="form-label" for="special-requests">Arrival Notes or Dietary Requests (Optional)</label>
+                <textarea id="special-requests" class="form-textarea" placeholder="e.g., Late check-in arrival around 8:00 PM, quiet room preference, feather-free pillows..."></textarea>
+              </div>
+            </div>
+
+            <!-- Step 3: Payment Method -->
+            <div class="checkout-step-card" style="margin-bottom: 2rem;">
+              <div class="step-header">
+                <span class="step-number">3</span>
+                <h3 class="step-title">Payment Method</h3>
+              </div>
+
+              <div class="payment-tabs">
+                <button type="button" class="payment-tab-btn active" id="tab-pay-card">
+                  💳 Credit or Debit Card
+                </button>
+                <button type="button" class="payment-tab-btn" id="tab-pay-property">
+                  🏨 Pay at Property
+                </button>
+              </div>
+
+              <!-- Credit Card Input Fields -->
+              <div id="card-input-fields">
+                <div class="form-group">
+                  <label class="form-label" for="card-holder-name">Name on Card</label>
+                  <input type="text" id="card-holder-name" class="form-control" placeholder="Full name as printed on card">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="card-number">Card Number</label>
+                  <input type="text" id="card-number" class="form-control" placeholder="4242 &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 4242" maxlength="19">
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="card-expiry">Expiry Date</label>
+                    <input type="text" id="card-expiry" class="form-control" placeholder="MM/YY" maxlength="5">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="card-cvv">Security Code (CVV)</label>
+                    <input type="password" id="card-cvv" class="form-control" placeholder="123" maxlength="4">
+                  </div>
+                </div>
+              </div>
+
+              <div style="background-color: var(--color-bg-subtle); border-radius: var(--radius-md); padding: 1rem; margin-top: 1.25rem; font-size: 0.85rem; color: var(--color-text-muted); display: flex; align-items: center; gap: 0.75rem;">
+                <span style="font-size: 1.25rem;">🔒</span>
+                <span>Encrypted 256-Bit SSL Mock Security. Zero risk demonstration.</span>
+              </div>
+            </div>
+
+            <!-- Cancellation Guarantee Banner -->
+            <div style="background-color: var(--color-success-bg); border: 1px solid var(--color-success); border-radius: var(--radius-lg); padding: 1.25rem; margin-bottom: 2rem; display: flex; align-items: flex-start; gap: 0.85rem;">
+              <span style="color: var(--color-success); font-size: 1.35rem; line-height: 1;">✓</span>
+              <div>
+                <strong style="color: #065F46; font-size: 0.95rem;">Complimentary Cancellation Guarantee</strong>
+                <p style="color: #047857; font-size: 0.85rem; margin-top: 0.2rem;">
+                  Cancel free of charge anytime up to 48 hours before check-in. No hidden change fees.
+                </p>
+              </div>
+            </div>
+
+            <!-- Submit CTA -->
+            <button type="submit" class="btn btn-accent btn-block btn-lg" id="btn-complete-booking">
+              Confirm & Complete Reservation &rarr;
+            </button>
+          </form>
+        </div>
+
+        <!-- Right Order Summary Sidebar -->
+        <aside>
+          <div class="order-summary-sidebar">
+            <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--color-primary); margin-bottom: 1.25rem;">
+              Itinerary Summary
+            </h3>
+
+            <!-- Hotel Row -->
+            <div class="summary-hotel-row" id="summary-hotel-row">
+              <!-- Hydrated by checkout.js -->
+            </div>
+
+            <!-- Trip Dates -->
+            <div class="summary-trip-details" id="summary-trip-details">
+              <!-- Hydrated by checkout.js -->
+            </div>
+
+            <!-- Promo Code Widget -->
+            <div style="margin-bottom: 1.5rem;">
+              <span class="search-field-label">Have a promo code?</span>
+              <form id="promo-code-form" class="promo-box">
+                <input type="text" id="promo-code-input" class="form-control promo-input" placeholder="e.g. STAYEASE10">
+                <button type="submit" class="btn btn-outline btn-sm">Apply</button>
+              </form>
+              <div id="promo-status-msg" class="hidden" style="font-size: 0.8rem; margin-top: 0.4rem; font-weight: 600;"></div>
+            </div>
+
+            <!-- Price Breakdown Calculation -->
+            <div class="booking-price-calculation-list" id="summary-price-breakdown">
+              <!-- Hydrated by checkout.js -->
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       Global Footer
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <div>&copy; 2026 StayEase Luxury Travel Group. All rights reserved.</div>
+        <div class="footer-bottom-links">
+          <a href="#">Security</a>
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>
